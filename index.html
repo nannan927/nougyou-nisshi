@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>個人の農業日誌</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal Farm Journal</p>
+          <h1>個人の農業日誌</h1>
+          <p class="lead">
+            管理のためではなく、自分の判断や迷いを残すための日誌。
+            何を見て、どう考え、なぜそうしたかを、自分の言葉で積み重ねていく。
+          </p>
+        </div>
+        <div class="hero-cards">
+          <article class="hero-card">
+            <span>記録件数</span>
+            <strong id="totalCount">0</strong>
+          </article>
+          <article class="hero-card">
+            <span>今月の記録</span>
+            <strong id="monthlyCount">0</strong>
+          </article>
+          <article class="hero-card">
+            <span>次に確かめたいこと</span>
+            <strong id="followUpCount">0</strong>
+          </article>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="section-heading">
+            <h2>今日の記録</h2>
+            <p>事実より先に、まず自分がどう見たかを書き残します。</p>
+          </div>
+
+          <form id="entryForm" class="entry-form">
+            <div class="grid two-col">
+              <label>
+                日付
+                <input type="date" name="date" required />
+              </label>
+              <label>
+                場所
+                <input type="text" name="place" placeholder="例: 北側ハウス" required />
+              </label>
+            </div>
+
+            <label>
+              今日のひとこと
+              <input
+                type="text"
+                name="headline"
+                placeholder="例: 思ったより乾きが早く、潅水の判断に迷った"
+                required
+              />
+            </label>
+
+            <label>
+              今日見たこと
+              <textarea
+                name="observation"
+                rows="4"
+                placeholder="葉色、土の状態、天気の変化、作物の様子など"
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              迷ったこと
+              <textarea
+                name="uncertainty"
+                rows="3"
+                placeholder="何が判断しづらかったか、どこに不安があったか"
+              ></textarea>
+            </label>
+
+            <label>
+              なぜその判断をしたか
+              <textarea
+                name="decisionReason"
+                rows="4"
+                placeholder="そのとき何を根拠にしたか。過去の経験でも直感でもよい"
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              次に確かめたいこと
+              <textarea
+                name="followUp"
+                rows="3"
+                placeholder="明日、来週、次の作業で見たいこと"
+              ></textarea>
+            </label>
+
+            <div class="grid two-col">
+              <label>
+                気分・手応え
+                <select name="mood">
+                  <option value="">選択してください</option>
+                  <option>落ち着いている</option>
+                  <option>少し迷っている</option>
+                  <option>不安が強い</option>
+                  <option>手応えがある</option>
+                  <option>疲れている</option>
+                </select>
+              </label>
+              <label>
+                作物・テーマ
+                <input type="text" name="topic" placeholder="例: トマト、潅水、病害虫" />
+              </label>
+            </div>
+
+            <label>
+              写真
+              <input id="photoInput" type="file" name="photo" accept="image/*" capture="environment" />
+            </label>
+
+            <div id="photoPreviewWrap" class="photo-preview-wrap is-hidden">
+              <img id="photoPreview" class="photo-preview" alt="添付予定の写真プレビュー" />
+              <button type="button" id="clearPhotoButton" class="ghost compact">写真を外す</button>
+            </div>
+
+            <details class="meta-box">
+              <summary>管理項目を記録する</summary>
+              <div class="grid two-col">
+                <label>
+                  天気
+                  <input type="text" name="weather" placeholder="例: 晴れのちくもり" />
+                </label>
+                <label>
+                  作業時間
+                  <input type="number" name="hours" min="0" max="24" step="0.5" placeholder="例: 2.5" />
+                </label>
+              </div>
+              <label>
+                作業内容
+                <input type="text" name="task" placeholder="例: 潅水、誘引、見回り" />
+              </label>
+              <label>
+                使用資材
+                <input type="text" name="materials" placeholder="例: 液肥A、殺菌剤B" />
+              </label>
+            </details>
+
+            <div class="form-actions">
+              <button type="submit">記録する</button>
+              <button type="button" id="resetButton" class="secondary">入力をクリア</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="list-header">
+            <div class="section-heading">
+              <h2>振り返り</h2>
+              <p>過去の判断と迷いを読み返して、自分の農業を少しずつ確かにする。</p>
+            </div>
+            <div class="filters">
+              <input id="searchInput" type="search" placeholder="場所、ひとこと、迷い、判断理由で検索" />
+              <select id="moodFilter">
+                <option value="">気分で絞り込み</option>
+                <option>落ち着いている</option>
+                <option>少し迷っている</option>
+                <option>不安が強い</option>
+                <option>手応えがある</option>
+                <option>疲れている</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span>表示中の記録</span>
+              <strong id="visibleCount">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>場所の数</span>
+              <strong id="placeCount">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>写真付き</span>
+              <strong id="photoVisibleCount">0</strong>
+            </article>
+          </div>
+
+          <div class="utility-actions">
+            <button type="button" id="exportJsonButton" class="secondary">JSONを保存</button>
+            <button type="button" id="exportTxtButton" class="secondary">文章で書き出す</button>
+          </div>
+
+          <div id="entryList" class="entry-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="mobile-actions">
+      <button type="button" id="mobileSaveButton">記録する</button>
+      <button type="button" id="mobileExportButton" class="secondary">保存</button>
+    </div>
+
+    <template id="entryTemplate">
+      <article class="entry-card">
+        <div class="entry-top">
+          <div>
+            <p class="entry-date"></p>
+            <h3 class="entry-headline"></h3>
+          </div>
+          <button class="delete-button" type="button">削除</button>
+        </div>
+        <div class="entry-chips"></div>
+        <img class="entry-photo is-hidden" alt="農業日誌の写真" />
+        <div class="entry-sections">
+          <section>
+            <h4>今日見たこと</h4>
+            <p class="entry-observation"></p>
+          </section>
+          <section class="entry-uncertainty-wrap">
+            <h4>迷ったこと</h4>
+            <p class="entry-uncertainty"></p>
+          </section>
+          <section>
+            <h4>なぜその判断をしたか</h4>
+            <p class="entry-decision"></p>
+          </section>
+          <section class="entry-follow-up-wrap">
+            <h4>次に確かめたいこと</h4>
+            <p class="entry-follow-up"></p>
+          </section>
+        </div>
+        <p class="entry-meta-note"></p>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
